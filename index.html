@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitConnect — Train With The Best</title>
+<meta name="description" content="Browse certified trainers, view schedules, book sessions, and follow real workout plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/utilities.css">
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="header" id="header">
+  <nav class="navbar">
+    <a href="#home" class="logo">FIT<span>CONNECT</span></a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#trainers" class="nav-link">Trainers</a></li>
+      <li><a href="#workouts" class="nav-link">Workouts</a></li>
+      <li><a href="#pricing" class="nav-link">Pricing</a></li>
+      <li class="nav-cta"><button class="btn btn-primary" data-open-modal>Book Session</button></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Certified trainers · Real programs · Zero guesswork</p>
+    <h1>Transform your body<br>with expert trainers</h1>
+    <p class="hero-sub">Book personalized 1-on-1 sessions with trainers who track every rep, every set, every minute — so you don't have to guess if it's working.</p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary btn-lg" data-scroll="#trainers">Find Your Trainer</button>
+      <button class="btn btn-secondary btn-lg" data-scroll="#workouts">View Plans</button>
+    </div>
+  </div>
+
+  <!-- Signature element: live session clock, scoreboard style -->
+  <div class="session-clock" aria-label="Live average session length across the platform">
+    <span class="clock-label">Avg. session in progress</span>
+    <span class="clock-digits" id="clock-digits">00:00:00</span>
+    <span class="clock-caption">This is what consistency looks like</span>
+  </div>
+</section>
+
+<!-- ============ STATS STRIP ============ -->
+<section class="stats-strip">
+  <div class="stat"><span class="stat-num">38</span><span class="stat-label">Certified trainers</span></div>
+  <div class="stat"><span class="stat-num">6</span><span class="stat-label">Specialties</span></div>
+  <div class="stat"><span class="stat-num">12k+</span><span class="stat-label">Sessions logged</span></div>
+  <div class="stat"><span class="stat-num">4.8</span><span class="stat-label">Avg. rating</span></div>
+</section>
+
+<!-- ============ TRAINERS ============ -->
+<section class="trainers" id="trainers">
+  <div class="section-head">
+    <p class="eyebrow">The roster</p>
+    <h2>Meet our certified trainers</h2>
+    <p class="section-sub">Every trainer logs sets, reps, and notes after each session — you'll always know exactly what's next.</p>
+  </div>
+
+  <div class="trainer-grid" id="trainer-grid"><!-- populated by JS --></div>
+</section>
+
+<!-- ============ WORKOUTS ============ -->
+<section class="workouts" id="workouts">
+  <div class="section-head">
+    <p class="eyebrow">The library</p>
+    <h2>Popular workout plans</h2>
+    <p class="section-sub">Pulled straight from trainer logbooks. Filter by level and start today.</p>
+  </div>
+
+  <div class="filter-buttons" id="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All Plans</button>
+    <button class="filter-btn" data-filter="beginner">Beginner</button>
+    <button class="filter-btn" data-filter="advanced">Advanced</button>
+  </div>
+
+  <div class="workout-plans" id="workout-plans"><!-- populated by JS --></div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="section-head">
+    <p class="eyebrow">Membership</p>
+    <h2>Pick your training pace</h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <p class="price"><span>$59</span>/mo</p>
+      <ul>
+        <li>2 sessions / month</li>
+        <li>Access to workout library</li>
+        <li>Progress tracking</li>
+      </ul>
+      <button class="btn btn-outline" data-open-modal>Choose Starter</button>
+    </div>
+    <div class="price-card featured">
+      <span class="badge-pop">Most booked</span>
+      <h3>Momentum</h3>
+      <p class="price"><span>$129</span>/mo</p>
+      <ul>
+        <li>4 sessions / month</li>
+        <li>Custom workout plans</li>
+        <li>Priority scheduling</li>
+        <li>Nutrition check-ins</li>
+      </ul>
+      <button class="btn btn-primary" data-open-modal>Choose Momentum</button>
+    </div>
+    <div class="price-card">
+      <h3>All-In</h3>
+      <p class="price"><span>$229</span>/mo</p>
+      <ul>
+        <li>8 sessions / month</li>
+        <li>Direct trainer messaging</li>
+        <li>Full program design</li>
+      </ul>
+      <button class="btn btn-outline" data-open-modal>Choose All-In</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-top">
+    <a href="#home" class="logo">FIT<span>CONNECT</span></a>
+    <p>Real trainers. Real logs. Real progress.</p>
+  </div>
+  <p class="footer-bottom">© 2026 FitConnect. Built as a capstone project.</p>
+</footer>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal" id="booking-modal" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close-modal" id="close-modal" aria-label="Close booking form">&times;</button>
+
+    <p class="eyebrow">Sign-up sheet</p>
+    <h2>Book your session</h2>
+    <p class="modal-trainer" id="modal-trainer-name">with any available trainer</p>
+
+    <form id="booking-form" novalidate>
+      <div class="form-group">
+        <label for="client-name">Your name</label>
+        <input type="text" id="client-name" name="client-name" placeholder="Jordan Lee" required>
+        <span class="field-error" id="error-name"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="session-date">Select date</label>
+        <input type="date" id="session-date" name="session-date" required>
+        <span class="field-error" id="error-date"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Available times</label>
+        <div class="time-slots" id="time-slots">
+          <button type="button" class="time-btn">9:00 AM</button>
+          <button type="button" class="time-btn">10:30 AM</button>
+          <button type="button" class="time-btn">1:00 PM</button>
+          <button type="button" class="time-btn">3:30 PM</button>
+          <button type="button" class="time-btn">5:00 PM</button>
+          <button type="button" class="time-btn">6:30 PM</button>
+        </div>
+        <span class="field-error" id="error-time"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary confirm-btn">Confirm booking</button>
+    </form>
+
+    <div class="modal-success" id="modal-success" hidden>
+      <p class="success-check">✓</p>
+      <h3>Booking confirmed</h3>
+      <p id="success-detail">We'll send a reminder before your session.</p>
+      <button class="btn btn-secondary" id="success-close">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/app.js"></script>
+</body>
+</html>
